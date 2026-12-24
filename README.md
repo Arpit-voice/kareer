@@ -1,13 +1,13 @@
-# Kareer
+# Kareer AI
 
-Kareer is a conversational job-search workspace with an India-oriented interface. It combines an AI career assistant, evidence-backed job matching, resume comparison and a browser-local application tracker.
+Kareer AI is a conversational job-search workspace with an India-oriented interface. It combines an AI career assistant, evidence-backed job matching, resume comparison and a browser-local application tracker.
 
-**[Open Kareer](https://arpit-voice.github.io/kareer/)** · The public site connects to the hosted backend when available and falls back to sample mode otherwise.
+**[Open Kareer AI](https://arpit-voice.github.io/kareer/)** · The public site connects to the hosted backend when available and falls back to sample mode otherwise. The demo does not yet support accounts or sign-in.
 
 ## What works
 
 - The Python/FastAPI backend uses a language model with tools to capture search preferences and find jobs.
-- Upload a text-based PDF, DOCX or TXT resume (up to 2 MB). Kareer extracts a suggested profile, which the candidate can review and edit before saving. The extracted background and skills are used in later career guidance and matching.
+- Upload a text-based PDF, DOCX or TXT resume (up to 2 MB). Kareer AI extracts a suggested profile, which the candidate can review and edit before saving. The extracted background and skills are used in later career guidance and matching.
 - Job ingestion reads public Greenhouse, Lever and Ashby boards. PostgreSQL full-text search and pgvector similarity are fused, filtered and reranked. Explanations include quotes checked against the posting.
 - Resume comparison sends the selected job description and user-provided resume text to the configured Groq model, and asks for grounded strengths, gaps and suggestions. Avoid including sensitive information.
 - Editable preferences include roles, locations, skills, seniority, internship preference, remote work, career stage, availability and pay expectations. The tracker provides board and list views, with stages saved only in the browser on the current device; it does not submit applications.
