@@ -32,6 +32,13 @@ def test_apply_update_replaces_only_given_fields():
     assert p2.dealbreakers == ["on-call", "relocation"]
 
 
+def test_apply_update_can_clear_seniority_constraint():
+    p = Profile(target_roles=["software engineer"], seniority="entry")
+    updated = apply_update(p, {"seniority": None})
+    assert updated.seniority is None
+    assert updated.target_roles == ["software engineer"]
+
+
 def test_filters():
     where, args = filters(Profile(seniority="intern", locations=["Bengaluru", "Pune (hybrid)"], avoid_companies=["Acme"]))
     assert "title !~*" in where

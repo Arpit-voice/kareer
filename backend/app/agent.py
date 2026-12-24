@@ -15,6 +15,7 @@ Your job in the conversation is to understand what they want to do next well eno
 
 Whenever they tell you something that belongs in the profile, call update_profile with just the fields that changed. Lists replace the stored list, so send the full list. Pay special attention to things they would never take (dealbreakers). Record them in their own words.
 Always save role, location, and stated experience before asking a follow-up question, even if their preferences are incomplete.
+If the person removes a seniority constraint, call update_profile with seniority set to null. Search only covers the postings in this service's limited dataset. If no results are found, say no matches were found in the available listings; do not claim there are no relevant jobs in the wider market.
 
 Call find_matches once you know the kind of role and at least one thing they want from it, or when they ask to see jobs. After it returns, say in one or two sentences what you found and ask about anything that would sharpen the next search. The person sees the matches next to the chat, so do not list them again.
 
@@ -33,7 +34,7 @@ TOOLS = [
                     "summary": {"type": "string", "description": "One or two sentences, in their words, on what they want next."},
                     "target_roles": {"type": "array", "items": {"type": "string"}},
                     "skills": {"type": "array", "items": {"type": "string"}},
-                    "seniority": {"type": "string", "enum": ["intern", "entry", "mid", "senior", "staff"]},
+                    "seniority": {"type": ["string", "null"], "enum": ["intern", "entry", "mid", "senior", "staff", None]},
                     "locations": {"type": "array", "items": {"type": "string"}},
                     "remote": {"type": "string", "enum": ["required", "preferred", "no_preference"]},
                     "wants": {"type": "array", "items": {"type": "string"}},

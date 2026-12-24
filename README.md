@@ -2,7 +2,7 @@
 
 Kareer is a conversational job-search workspace with an India-oriented interface. It combines an AI career assistant, evidence-backed job matching, resume comparison and a browser-local application tracker.
 
-**[Open the sample demo](https://arpit-voice.github.io/kareer/)** · The public demo is a static, sample-only experience; live AI features run with the configured backend described below.
+**[Open Kareer](https://arpit-voice.github.io/kareer/)** · The public site connects to the hosted backend when available and falls back to sample mode otherwise.
 
 ## What works
 
@@ -12,7 +12,7 @@ Kareer is a conversational job-search workspace with an India-oriented interface
 - Saved job stages live only in the browser on the current device; they do not submit applications.
 - Sample mode uses fictional jobs, a scripted conversation and a simple local keyword comparison. It does not make AI calls or show live job data. Switch to connected mode to use the backend.
 
-The lightweight hosted configuration uses full-text retrieval and model reranking, rather than vector search, to fit the free service's memory limits. On the first startup it seeds India-located jobs from a small set of public boards; this is a limited snapshot, not a comprehensive or continuously refreshed feed. The public demo uses a conservative in-memory shared model-request budget; it is not production-grade authentication or abuse prevention. Avoid entering personal or confidential information. Chat sessions are stored in the database and old sessions are removed when a new session is created after 24 hours.
+The lightweight hosted configuration uses full-text retrieval and model reranking, rather than vector search, to fit the free service's memory limits. On startup it imports India-located jobs from a small set of public boards; this is a limited snapshot, not a comprehensive or continuously refreshed feed. The public demo uses a conservative in-memory shared model-request budget; it is not production-grade authentication or abuse prevention. Avoid entering personal or confidential information. Chat sessions are stored in the database and old sessions are removed when a new session is created after 24 hours.
 
 ## Run locally
 

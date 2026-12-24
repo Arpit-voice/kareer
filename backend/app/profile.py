@@ -30,5 +30,5 @@ class Profile(BaseModel):
 def apply_update(profile: Profile, update: dict) -> Profile:
     """Fields present in `update` replace the stored value; fields left out are kept."""
     data = profile.model_dump()
-    data.update({k: v for k, v in update.items() if k in Profile.model_fields and v is not None})
+    data.update({k: v for k, v in update.items() if k in Profile.model_fields and (v is not None or k == 'seniority')})
     return Profile.model_validate(data)

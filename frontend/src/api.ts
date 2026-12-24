@@ -34,7 +34,8 @@ export type Stats = { open_jobs: number; companies: number; last_refresh: string
 export type ResumeComparison = { strengths: string[]; gaps: string[]; suggestions: string[] }
 
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`/api${path}`, {
+  const base = import.meta.env.VITE_API_BASE_URL || ''
+  const res = await fetch(`${base}/api${path}`, {
     ...init,
     headers: { 'Content-Type': 'application/json', ...init?.headers },
   })
