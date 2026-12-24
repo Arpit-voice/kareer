@@ -26,11 +26,13 @@ JUNIOR_TITLES = r"\m(intern|internship|new grad|graduate|junior|jr\.?|entry)\M"
 def filters(p: Profile) -> tuple[str, list]:
     """Hard constraints. Everything soft is left to the ranker."""
     where, args = ["closed_at is null"], []
+    if settings.seed_india:
+        where.append("last_seen_at >= now() - interval '48 hours'")
     if settings.search_mode != "fulltext":
         where.append("embedding is not null")
     # "Remote - United States" is not open to someone in Pune. A remote job only passes a location
     # filter if it names one of their places or names no place at all.
-    places = "|".join(_escape(name) for loc in p.locations for name in ALIASES.get(loc.strip().lower(), [loc]))
+    places = "|".join(_escape(name) for loc in p.locations for name in ALIASES.get(loc.strip().lower(), [loc]) if not (settings.seed_india and loc.strip().lower() == 'india'))
     if p.remote == "required":
         where.append("remote")
         if places:
@@ -42,6 +44,9 @@ def filters(p: Profile) -> tuple[str, list]:
     if p.avoid_companies:
         where.append("not (lower(company) = any(%s))")
         args.append([c.lower() for c in p.avoid_companies])
+    if p.job_type == 'internship':
+        where.append("title ~* %s")
+        args.append(r"\m(intern|internship|trainee)\M")
     if p.seniority in ("intern", "entry"):
         where.append("title !~* %s")
         args.append(SENIOR_TITLES)

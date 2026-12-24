@@ -38,4 +38,9 @@ COMPANIES = [
     ("ashby", "replit", "Replit"),
     ("ashby", "elevenlabs", "ElevenLabs"),
     ("ashby", "sarvam", "Sarvam AI"),
+    ("ashby", "Abnormal.ai", "Abnormal AI"),
+    ("ashby", "surveymonkey", "SurveyMonkey"),
+    ("ashby", "aiprise", "AiPrise"),
+    ("ashby", "avoca", "Avoca"),
+    ("greenhouse", "superapp", "SuperApp"),
 ]

@@ -10,9 +10,14 @@ class Profile(BaseModel):
     """What we know about what a person wants next. Every field is optional until they tell us."""
 
     summary: str = Field("", description="One or two sentences, in their words, on what they want to do next.")
+    background: str = Field("", max_length=3000, description="Candidate-reviewed professional background from a resume; never a raw resume.")
+    stage: Literal['', 'student', 'graduate', 'working'] = ''
+    availability: str = Field('', max_length=80)
+    expected_pay: str = Field('', max_length=80, description='Optional compensation preference, not a verified salary filter.')
     target_roles: list[str] = Field(default_factory=list, description="Kinds of roles, e.g. 'backend engineer'.")
     skills: list[str] = Field(default_factory=list, description="Skills or tools they want to use.")
     seniority: Seniority | None = None
+    job_type: Literal['any', 'internship'] = 'any'
     locations: list[str] = Field(default_factory=list, description="Cities or countries they would work in.")
     remote: RemotePref = "no_preference"
     wants: list[str] = Field(default_factory=list, description="What they want from the work itself.")

@@ -14,6 +14,7 @@ BATCH = 6
 SYSTEM = """You decide which job postings are worth sending to one person, and say why.
 
 You get what the person wants (a profile) and a few postings. For each posting:
+Do not assume a salary, work arrangement, years of experience or eligibility unless the posting explicitly states it. A compensation preference is not a hard exclusion when salary is not provided.
 
 - score: 0 to 10. 8+ means you would text this to them as a friend. 5 means plausible but you would not bother them. Below 4 means wrong.
   Judge the work itself against what they want, not keyword overlap. A posting that matches their title but not what they said they want from the work is a 4 at best.

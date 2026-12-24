@@ -7,12 +7,15 @@ Kareer is a conversational job-search workspace with an India-oriented interface
 ## What works
 
 - The Python/FastAPI backend uses a language model with tools to capture search preferences and find jobs.
+- Upload a text-based PDF, DOCX or TXT resume (up to 2 MB). Kareer extracts a suggested profile, which the candidate can review and edit before saving. The extracted background and skills are used in later career guidance and matching.
 - Job ingestion reads public Greenhouse, Lever and Ashby boards. PostgreSQL full-text search and pgvector similarity are fused, filtered and reranked. Explanations include quotes checked against the posting.
 - Resume comparison sends the selected job description and user-provided resume text to the configured Groq model, and asks for grounded strengths, gaps and suggestions. Avoid including sensitive information.
-- Saved job stages live only in the browser on the current device; they do not submit applications.
+- Editable preferences include roles, locations, skills, seniority, internship preference, remote work, career stage, availability and pay expectations. The tracker provides board and list views, with stages saved only in the browser on the current device; it does not submit applications.
 - Sample mode uses fictional jobs, a scripted conversation and a simple local keyword comparison. It does not make AI calls or show live job data. Switch to connected mode to use the backend.
 
-The lightweight hosted configuration uses full-text retrieval and model reranking, rather than vector search, to fit the free service's memory limits. On startup it imports India-located jobs from a small set of public boards; this is a limited snapshot, not a comprehensive or continuously refreshed feed. The public demo uses a conservative in-memory shared model-request budget; it is not production-grade authentication or abuse prevention. Avoid entering personal or confidential information. Chat sessions are stored in the database and old sessions are removed when a new session is created after 24 hours.
+The lightweight hosted configuration uses full-text retrieval and model reranking, rather than vector search, to fit the free service's memory limits. It refreshes India-located postings from the configured public company boards on startup and every six hours while the server is running. A free service can sleep, so refreshes may be delayed. Successful refreshes update listings and mark missing jobs closed; failed feeds leave their records unchanged. Search excludes listings not checked in the past 48 hours. This is a limited collection of company boards, not a comprehensive job market or a guarantee that a posting is still open.
+
+Resume analysis sends extracted text to Groq. Uploads are processed temporarily and may be spooled to temporary server storage by the web framework; the raw file is not kept as a resume file. Extracted text is returned to the browser until refresh, and the candidate-reviewed profile is stored with the chat session if saved. The service has no account-based authentication and uses an in-memory shared AI request budget, which is not production-grade abuse prevention. Avoid personal or confidential information. Chat sessions are stored in the database and old sessions are removed when a new session is created after 24 hours.
 
 ## Run locally
 
