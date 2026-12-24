@@ -15,9 +15,6 @@ DEMO_BOARDS = {"groww", "cred", "meesho", "zeta", "sarvam", "stripe", "databrick
 
 def seed_if_empty():
     try:
-        with db.connect() as conn:
-            if conn.execute("select exists(select 1 from jobs) as present").fetchone()["present"]:
-                return
         for source, token, company in COMPANIES:
             if token not in DEMO_BOARDS:
                 continue
