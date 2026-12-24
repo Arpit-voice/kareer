@@ -4,7 +4,7 @@ from typing import Literal
 
 from app import db
 from app.dedupe import dedupe_candidates
-from app.embed import embed_query
+from app.config import settings
 from app.profile import Profile
 
 Method = Literal["fts", "vector", "hybrid"]
@@ -25,7 +25,9 @@ JUNIOR_TITLES = r"\m(intern|internship|new grad|graduate|junior|jr\.?|entry)\M"
 
 def filters(p: Profile) -> tuple[str, list]:
     """Hard constraints. Everything soft is left to the ranker."""
-    where, args = ["closed_at is null", "embedding is not null"], []
+    where, args = ["closed_at is null"], []
+    if settings.search_mode != "fulltext":
+        where.append("embedding is not null")
     # "Remote - United States" is not open to someone in Pune. A remote job only passes a location
     # filter if it names one of their places or names no place at all.
     places = "|".join(_escape(name) for loc in p.locations for name in ALIASES.get(loc.strip().lower(), [loc]))
@@ -51,6 +53,12 @@ def filters(p: Profile) -> tuple[str, list]:
 
 def _escape(s: str) -> str:
     return "".join("\\" + c if c in r".^$*+?()[]{}|\\" else c for c in s.strip())
+
+
+def embed_query(query: str):
+    # Load the embedding runtime only when vector search is actually enabled.
+    from app.embed import embed_query as embed
+    return embed(query)
 
 
 def rrf(rankings: list[list[int]], k: int = RRF_K) -> list[tuple[int, float]]:

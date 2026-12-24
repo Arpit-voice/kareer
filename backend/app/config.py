@@ -6,6 +6,9 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql://kareer:kareer@localhost:5432/kareer"
     groq_api_key: str = ""
+    search_mode: str = "hybrid"
+    seed_india: bool = False
+    demo_rate_limit: bool = False
 
     # gpt-oss supports strict json_schema output on Groq, which the ranker and judge rely on.
     agent_model: str = "openai/gpt-oss-120b"

@@ -1,4 +1,7 @@
 import uuid
+import time
+import threading
+from collections import deque
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Literal
@@ -8,6 +11,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.cors import CORSMiddleware
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
@@ -23,10 +27,40 @@ HISTORY_TURNS = 20
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     db.migrate()
+    if settings.seed_india:
+        from app.ingest.seed_india import seed_if_empty
+        threading.Thread(target=seed_if_empty, daemon=True).start()
     yield
 
 
 app = FastAPI(title="Kareer", lifespan=lifespan)
+# This shared per-process budget limits accidental use of the public demo. It is
+# deliberately conservative and is not a substitute for authentication or a
+# persistent rate limiter in a production service.
+_model_requests = deque()
+
+
+@app.middleware("http")
+async def demo_budget(request: Request, call_next):
+    if settings.demo_rate_limit and request.method == "POST" and (
+        request.url.path.endswith("/chat") or request.url.path.endswith("/matches")
+        or request.url.path == "/api/resume/compare"
+    ):
+        now = time.monotonic()
+        while _model_requests and _model_requests[0] <= now - 86400:
+            _model_requests.popleft()
+        if len(_model_requests) >= 40 or sum(t > now - 60 for t in _model_requests) >= 4:
+            return JSONResponse({"detail": "The public demo is busy or has reached its daily AI limit. Please try again later."}, status_code=429)
+        _model_requests.append(now)
+    return await call_next(request)
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://arpit-voice.github.io"],
+    allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+    allow_headers=["Content-Type"],
+)
 
 
 @app.exception_handler(groq.APIError)
@@ -41,7 +75,7 @@ def llm_error(_: Request, e: groq.APIError):
 
 
 class ChatIn(BaseModel):
-    message: str
+    message: str = Field(max_length=4000)
 
 
 class ResumeCompareIn(BaseModel):
@@ -112,6 +146,7 @@ def _state(conn, session_id: uuid.UUID) -> dict:
 def create_session():
     session_id = uuid.uuid4()
     with db.connect() as conn:
+        conn.execute("delete from sessions where updated_at < now() - interval '24 hours'")
         conn.execute("insert into sessions (id, profile) values (%s, %s)", [session_id, Jsonb(Profile().model_dump())])
         return _state(conn, session_id)
 

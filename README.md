@@ -12,6 +12,8 @@ Kareer is a conversational job-search workspace with an India-oriented interface
 - Saved job stages live only in the browser on the current device; they do not submit applications.
 - Sample mode uses fictional jobs, a scripted conversation and a simple local keyword comparison. It does not make AI calls or show live job data. Switch to connected mode to use the backend.
 
+The lightweight hosted configuration uses full-text retrieval and model reranking, rather than vector search, to fit the free service's memory limits. On the first startup it seeds India-located jobs from a small set of public boards; this is a limited snapshot, not a comprehensive or continuously refreshed feed. The public demo uses a conservative in-memory shared model-request budget; it is not production-grade authentication or abuse prevention. Avoid entering personal or confidential information. Chat sessions are stored in the database and old sessions are removed when a new session is created after 24 hours.
+
 ## Run locally
 
 Requires Docker and a Groq API key. Copy `.env.example` to `.env`, supply `GROQ_API_KEY`, and run:

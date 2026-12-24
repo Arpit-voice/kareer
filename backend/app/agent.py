@@ -67,7 +67,8 @@ class TurnResult:
 def find_matches(profile: Profile) -> list[dict]:
     if not profile.is_searchable():
         return []
-    return select_matches(profile, search(profile, k=settings.retrieve_k), k=settings.matches_k)
+    method = "fts" if settings.search_mode == "fulltext" else "hybrid"
+    return select_matches(profile, search(profile, k=settings.retrieve_k, method=method), k=settings.matches_k)
 
 
 def take_turn(profile: Profile, history: list[dict], user_message: str) -> TurnResult:
