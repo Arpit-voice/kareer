@@ -2,6 +2,8 @@
 
 Kareer is a conversational job-search workspace with an India-oriented interface. It combines an AI career assistant, evidence-backed job matching, resume comparison and a browser-local application tracker.
 
+**[Open the sample demo](https://arpit-voice.github.io/kareer/)** · The public demo is a static, sample-only experience; live AI features run with the configured backend described below.
+
 ## What works
 
 - The Python/FastAPI backend uses a language model with tools to capture search preferences and find jobs.
